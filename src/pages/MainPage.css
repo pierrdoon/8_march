@@ -1,0 +1,368 @@
+.main-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-page__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232, 164, 184, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(212, 133, 154, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 10% 80%, rgba(232, 164, 184, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.main-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.main-header__date {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-accent-deep);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.main-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.main-header__subtitle {
+  max-width: 32rem;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  color: var(--color-text-soft);
+}
+
+.colleagues-nav {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.colleagues-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.colleagues-list__item {
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(212, 133, 154, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.colleagues-list__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(212, 133, 154, 0.15);
+}
+
+.colleague-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.colleague-link:hover {
+  color: var(--color-accent-deep);
+}
+
+.colleague-link__flower {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* === Адаптив: планшеты и меньше */
+@media (max-width: 768px) {
+  .main-page {
+    padding: 1.5rem 0.75rem 2rem;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+  }
+
+  .main-header {
+    margin-bottom: 2rem;
+  }
+
+  .main-header__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .colleagues-nav {
+    max-width: 100%;
+  }
+
+  .secret-wishes {
+    margin-top: 1.75rem;
+    max-width: 100%;
+  }
+
+  .secret-wishes__content {
+    padding: 1.25rem;
+  }
+
+  .secret-wishes__tabs {
+    gap: 0.35rem;
+  }
+
+  .secret-wishes__tab {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .main-footer {
+    padding-top: 2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* === Адаптив: мобильные телефоны */
+@media (max-width: 480px) {
+  .main-page {
+    padding: 1rem 0.5rem 1.5rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .main-header__date {
+    font-size: 1.1rem;
+  }
+
+  .main-header__title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .main-header__subtitle {
+    font-size: 0.85rem;
+    padding: 0 0.25rem;
+  }
+
+  .colleagues-list__item {
+    border-radius: 10px;
+  }
+
+  .colleague-link {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+    min-height: 48px; /* удобная область нажатия */
+  }
+
+  .colleague-link__flower {
+    font-size: 1.1rem;
+  }
+
+  .secret-wishes {
+    margin-top: 1.5rem;
+  }
+
+  .secret-wishes__reveal {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .secret-wishes__content {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .secret-wishes__title {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .secret-wishes__tabs {
+    margin-bottom: 1rem;
+  }
+
+  .secret-wishes__tab {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    min-height: 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .secret-wishes__photo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .secret-wishes__name {
+    font-size: 1rem;
+  }
+
+  .secret-wishes__text {
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .main-footer {
+    padding-top: 1.5rem;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+  .main-header__title {
+    font-size: 1.6rem;
+  }
+
+  .colleague-link {
+    font-size: 0.85rem;
+  }
+
+  .secret-wishes__tab {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* Секретные пожелания */
+.secret-wishes {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 28rem;
+  margin-top: 2.5rem;
+}
+
+.secret-wishes__reveal {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-accent-deep);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-accent);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.secret-wishes__reveal:hover {
+  background: rgba(232, 164, 184, 0.12);
+  border-color: var(--color-accent-deep);
+  transform: translateY(-1px);
+}
+
+.secret-wishes__content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(212, 133, 154, 0.12);
+}
+
+.secret-wishes__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.secret-wishes__tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.secret-wishes__tab {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.secret-wishes__tab:hover {
+  color: var(--color-accent-deep);
+  border-color: var(--color-accent);
+}
+
+.secret-wishes__tab--active {
+  color: var(--color-accent-deep);
+  background: rgba(232, 164, 184, 0.15);
+  border-color: var(--color-accent);
+}
+
+.secret-wishes__card {
+  padding-top: 0.5rem;
+}
+
+.secret-wishes__card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.secret-wishes__photo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+}
+
+.secret-wishes__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.secret-wishes__text {
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.main-footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-soft);
+  position: relative;
+  z-index: 1;
+}
